@@ -1,20 +1,37 @@
 title: Guruprasad Viswanathan Ramesh
-description: PhD Student, ECE — University of Wisconsin–Madison
+tagline: PhD Student, ECE — University of Wisconsin-Madison
+description: >-
+  Guruprasad Viswanathan Ramesh — PhD student at UW-Madison working on
+  trustworthy machine learning, web agents, and security & privacy.
+url: "https://guruprasad68.github.io"
+author: Guruprasad Viswanathan Ramesh
 remote_theme: pages-themes/minimal@v0.2.0
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
+  - jekyll-sitemap
 show_downloads: false
 
+# Used by jekyll-seo-tag for Twitter cards and JSON-LD sameAs links.
+twitter:
+  username: gpvishramesh
+  card: summary
+social:
+  name: Guruprasad Viswanathan Ramesh
+  links:
+    - https://github.com/Guruprasad68
+    - https://scholar.google.com/citations?user=LGSKrEQAAAAJ&hl=en
+    - https://www.linkedin.com/in/guruprasad-viswanathan-ramesh-0a5577199/
+    - https://x.com/gpvishramesh
+
 profile:
-  photo: /assets/img/profile_protected.png
+  photo: /assets/img/profile_protected.jpg
   role: PhD Student, Electrical and Computer Engineering
-  affiliation: University of Wisconsin–Madison
+  affiliation: University of Wisconsin-Madison
   cv: /assets/cv/guruprasad_cv.pdf
-  cv_updated: June 2026
+  cv_updated: July 2026
   email: viswanathanr@wisc.edu
 
-# Replace the # placeholders with your real URLs.
 links:
   - name: Email
     url: mailto:viswanathanr@wisc.edu
@@ -28,6 +45,14 @@ links:
     url: "https://x.com/gpvishramesh"
 
 footer_note: "Website vibe coded with Opus 4.8 using the minimal theme"
+
+# Silence Dart Sass @import deprecation warnings during local builds.
+# The remote theme's SCSS still uses @import; GitHub Pages' server-side
+# toolchain doesn't warn about this. Don't migrate style.scss to @use —
+# the Pages build toolchain's old Sass doesn't support it.
+sass:
+  quiet_deps: true
+  silence_deprecations: ["import"]
 
 defaults:
   - scope:

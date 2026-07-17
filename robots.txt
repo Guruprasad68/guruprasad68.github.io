@@ -5,6 +5,8 @@ sitemap: false
 ---
 # robots.txt — advisory only; compliant crawlers obey, malicious scrapers may not.
 
+Sitemap: {{ site.url }}/sitemap.xml
+
 # Block AI / dataset scrapers entirely.
 User-agent: GPTBot
 Disallow: /

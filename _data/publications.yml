@@ -9,7 +9,7 @@ conference:
         url: "https://github.com/wi-pi/webspeval_code"
       - name: Paper
         url: "https://arxiv.org/pdf/2604.06367"
-      - name: Project Page 
+      - name: Project Page
         url: "https://wiscprivacy.com/webspeval/"
 
 
@@ -21,7 +21,9 @@ conference:
       - name: Code
         url: "https://github.com/Guruprasad68/counterface_facct2026"
       - name: Paper
-        url: "https://arxiv.org/pdf/2407.13922" 
+        url: "https://arxiv.org/pdf/2407.13922"
+      - name: Slides
+        url: "https://docs.google.com/presentation/d/1s67gBSG5P5rzdAl-ld9Cghb38xwZUUa2/edit?usp=sharing&rtpof=true&sd=true"
 
 
   - year: 2024

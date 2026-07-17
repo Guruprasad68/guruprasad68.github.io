@@ -12,6 +12,8 @@
     } else {
       root.setAttribute('data-theme', mode);
     }
+    var group = document.querySelector('.theme-toggle');
+    if (group) group.setAttribute('data-mode', mode); // drives the sliding thumb (CSS)
     var btns = document.querySelectorAll('.theme-toggle button');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-pressed', btns[i].dataset.theme === mode ? 'true' : 'false');

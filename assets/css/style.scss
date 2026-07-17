@@ -15,6 +15,7 @@
   --link-hover: #2563eb;         /* blue-600 on hover */
   --accent: #60a5fa;             /* blue-400 — softer */
   --accent-soft: #eff6ff;        /* blue-50 — gentle wash */
+  --on-accent: #0b2559;          /* deep navy — readable text on --accent */
   --border: #e6e3dc;
   --code-bg: #eef2f2;
   --pre-bg: #f1efe8;
@@ -33,6 +34,7 @@ html[data-theme="dark"] {
   --link-hover: #e0f2fe;         /* sky-100 */
   --accent: #7dd3fc;             /* sky-300 — washed-out */
   --accent-soft: rgba(125, 211, 252, .08);
+  --on-accent: #0f1115;          /* page-dark text on the light sky accent */
   --border: #262a33;
   --code-bg: #1f232b;
   --pre-bg: #14161c;
@@ -52,6 +54,7 @@ html[data-theme="dark"] {
     --link-hover: #e0f2fe;
     --accent: #7dd3fc;
     --accent-soft: rgba(125, 211, 252, .08);
+    --on-accent: #0f1115;
     --border: #262a33;
     --code-bg: #1f232b;
     --pre-bg: #14161c;
@@ -94,6 +97,8 @@ h1, h2, h3, h4, h5, h6 {
 /* override theme's hardcoded dark strong color so bold reads in dark mode */
 strong, b { color: var(--heading); font-weight: 700; }
 
+html { scroll-behavior: smooth; }
+
 .section-tabs {
   position: sticky;
   top: 0;
@@ -101,25 +106,42 @@ strong, b { color: var(--heading); font-weight: 700; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 4px 6px;
   margin: 0 0 8px;
-  padding: 12px 0;
+  padding: 10px 0;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
+/* Frosted-glass bar where backdrop-filter is supported. */
+@supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .section-tabs {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
 .section-tabs a {
-  font-size: 14px;
+  display: inline-block;
+  font-size: 13.5px;
   font-weight: 500;
-  padding: 2px 0;
+  padding: 5px 12px;
+  border-radius: 999px;
   color: var(--text-muted);
-  border-bottom: 2px solid transparent;
-  transition: color .12s ease, border-color .12s ease;
+  border-bottom: 0;
+  transition: color .15s ease, background .15s ease;
 }
+.section-tabs a:first-child { margin-left: -12px; } /* optically align pill text with content */
 .section-tabs a:hover,
-.section-tabs a:focus {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.section-tabs a:focus-visible {
+  color: var(--heading);
+  background: var(--accent-soft);
+  border-bottom: 0;
 }
+.section-tabs a.is-active {
+  color: var(--link-hover);
+  background: var(--accent-soft);
+}
+.section-tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 section h2 {
   font-size: 22px;
@@ -242,53 +264,79 @@ header .cv-link a {
   border: 1px solid var(--accent);
   border-radius: 6px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 13px;
   font-weight: 500;
   box-shadow: var(--shadow);
   transition: transform .1s ease, background .12s ease, border-color .12s ease;
 }
 header .cv-link a:hover {
-  background: var(--link-hover);
-  border-color: var(--link-hover);
+  background: var(--link);
+  border-color: var(--link);
   transform: translateY(-1px);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* ---------- Theme toggle (inline, right end of the tabs row) ---------- */
 .theme-toggle {
+  position: relative;
   margin-left: auto;
   display: inline-flex;
+  padding: 3px;
   border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+/* Sliding thumb behind the active button; position driven by data-mode. */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(30px); /* default: auto (middle) */
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+}
+.theme-toggle[data-mode="light"]::before { transform: translateX(0); }
+.theme-toggle[data-mode="dark"]::before  { transform: translateX(60px); }
 .theme-toggle button {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   color: var(--text-muted);
   border: 0;
-  width: 32px;
-  height: 26px;
+  width: 30px;
+  height: 24px;
   cursor: pointer;
-  transition: background .12s ease, color .12s ease;
+  transition: color .18s ease;
 }
-.theme-toggle button + button { border-left: 1px solid var(--border); }
 .theme-toggle button:hover { color: var(--accent); }
-.theme-toggle button[aria-pressed="true"] {
-  background: var(--accent);
-  color: #fff;
+.theme-toggle button[aria-pressed="true"] { color: var(--on-accent); }
+.theme-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 999px; }
+.theme-toggle svg { display: block; transition: transform .25s ease; }
+.theme-toggle button[data-theme="light"]:hover svg { transform: rotate(45deg) scale(1.1); }  /* sun spins */
+.theme-toggle button[data-theme="auto"]:hover  svg { transform: scale(1.12); }
+.theme-toggle button[data-theme="dark"]:hover  svg { transform: rotate(-16deg) scale(1.1); } /* moon tilts */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .theme-toggle::before, .theme-toggle svg { transition: none; }
 }
-.theme-toggle svg { display: block; }
 
 /* ---------- News (scrollable) ---------- */
 .news-list {
   max-height: 380px;
   overflow-y: auto;
+  scrollbar-width: thin;                       /* Firefox */
+  scrollbar-color: var(--border) transparent;  /* Firefox */
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
@@ -315,7 +363,7 @@ header .cv-link a:hover {
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--link);
+  color: var(--link-hover);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 12px;
@@ -363,7 +411,7 @@ html[data-theme="dark"] .news-date { color: var(--accent); }
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--link);
+  color: var(--link-hover);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 12px;
@@ -517,23 +565,17 @@ footer .copyright {
   header .links { justify-content: flex-start; }
 }
 
-/* Wider viewports: grow the reading column instead of leaving empty space.
-   The minimal theme fixes header/footer left and floats section right, so we
-   keep section width = wrapper width − header width − ~90px gutter. */
-@media screen and (min-width: 1200px) {
-  .wrapper { width: 1080px; }
-  header, footer { width: 280px; }
-  section { width: 710px; }
-}
-
-@media screen and (min-width: 1500px) {
-  .wrapper { width: 1280px; }
-  header, footer { width: 300px; }
-  section { width: 890px; }
-}
-
-@media screen and (min-width: 1800px) {
-  .wrapper { width: 1500px; }
-  header, footer { width: 320px; }
-  section { width: 1090px; }
+/* Desktop viewports: grow the reading column fluidly instead of leaving empty
+   space. Applies across the theme's whole two-column float range (>960px) —
+   the theme's own fixed 860px wrapper otherwise leaves dead margins.
+   Section width = wrapper width − header width (300px) − ~90px gutter.
+   The wrapper caps at 1600px so text lines stay readable on very wide displays. */
+@media screen and (min-width: 961px) {
+  .wrapper {
+    width: calc(100vw - 80px);
+    max-width: 1600px;
+  }
+  header { width: 300px; }
+  footer { width: auto; } /* spans the page bottom */
+  section { width: calc(100% - 390px); }
 }
