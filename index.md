@@ -2,9 +2,14 @@
 layout: default
 ---
 
+<div class="callout" markdown="1">
+<span class="callout-label">Open to opportunities</span>
+I am looking for **research internships starting March 2027**. If you are working on related problems and see a fit, please [reach out by email](mailto:viswanathanr@wisc.edu).
+</div>
+
 ## About
 
-I am a Ph.D. student in Electrical and Computer Engineering at the University of Wisconsin-Madison. I am a member of the [Wisconsin Privacy and Security Group](https://wiscprivacy.com/), where I am fortunate to be advised by [Prof. Kassem Fawaz](https://kassemfawaz.com/). I also collaborate closely with researchers from the [MadS&P Group](https://madsp.cs.wisc.edu/). My research broadly focuses on trustworthy machine learning, with particular interests in fairness and the auditing of machine learning systems. I also work on building robust machine learning systems — including LLM-based agents — for security and privacy applications. Currently, I am designing web agents and evaluating them on user-centric security and privacy tasks.
+I am a Ph.D. student in Electrical and Computer Engineering at the University of Wisconsin-Madison. I am a member of the [Wisconsin Privacy and Security Group](https://wiscprivacy.com/), where I am fortunate to be advised by [Prof. Kassem Fawaz](https://kassemfawaz.com/). I also collaborate closely with researchers from the [MadS&P Group](https://madsp.cs.wisc.edu/). My research broadly focuses on trustworthy machine learning, with particular interests in fairness and the auditing of machine learning systems. I also work on building robust machine learning systems — including LLM-based agents — for security and privacy applications. Currently, I am developing privacy-preserving web agents and agentic environments for training and evaluating LLM agents across a range of applications.
   
 My research journey began at [IIT Madras' Speech Lab](https://asr.iitm.ac.in/) (now the SPRING Lab), where I worked on multilingual ASR models for Indian languages in low-resource settings, under the guidance of [Prof. S. Umesh](https://www.ee.iitm.ac.in/umeshs/), as part of a Government of India–funded Speech-to-Speech Translation project. Since then, I have had the opportunity to build speech recognition models in industry through internships at Amazon Alexa Speech, where I worked on representation learning for ASR with [Dr. Gopinath Chennupati](https://cgnath.gitlab.io/) in 2022, and at Otter.ai, where I worked on contextual deep biasing for ASR with [Kritika Singh](https://scholar.google.com/citations?hl=en&user=Ltk3SykAAAAJ&view_op=list_works&sortby=pubdate) in 2025.
 

@@ -579,3 +579,120 @@ footer .copyright {
   footer { width: auto; } /* spans the page bottom */
   section { width: calc(100% - 390px); }
 }
+
+/* ---------- Highlight callout (e.g. internship note) ---------- */
+.callout {
+  --callout-accent: #16a34a;
+  --callout-bg: #f0fdf4;
+  --callout-label: #15803d;
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  background: var(--callout-bg);
+  border: 1px solid var(--callout-accent);
+  border-left: 5px solid var(--callout-accent);
+  border-radius: 10px;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .callout {
+  --callout-accent: #4ade80;
+  --callout-bg: rgba(74, 222, 128, .08);
+  --callout-label: #86efac;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .callout {
+    --callout-accent: #4ade80;
+    --callout-bg: rgba(74, 222, 128, .08);
+    --callout-label: #86efac;
+  }
+}
+.callout p { margin: 0; }
+.callout-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--callout-label);
+}
+
+/* ---------- Design refinements ---------- */
+::selection { background: var(--accent-soft); color: var(--heading); }
+
+/* Section headings: faint full-width rule beneath the accent bar. */
+section h2 {
+  font-size: 23px;
+  margin-top: 36px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+section h2::after { height: 3px; width: 44px; }
+
+/* Body links get a quiet underline so they read as links. */
+section p a {
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
+}
+section p a:hover { border-bottom-color: currentColor; }
+
+/* Sidebar: photo lifts slightly; social links become pills. */
+.profile-photo { transition: transform .2s ease, box-shadow .2s ease; }
+.profile-photo:hover { transform: translateY(-2px); }
+
+header .links { gap: 8px; }
+header .links a {
+  padding: 3px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: color .12s ease, border-color .12s ease, background .12s ease, transform .1s ease;
+}
+header .links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* Cards: slightly softer, lift on hover. */
+.news-list { box-shadow: var(--shadow); border-radius: 12px; }
+
+.exp-item { padding: 14px 0; }
+
+.pub-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.pub-group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.pub-item {
+  padding: 14px 14px;
+  border-radius: 0 8px 8px 0;
+}
+.pub-item:hover { border-bottom-color: transparent; }
+.pub-title { font-size: 16.5px; }
+.pub-links a { transition: color .12s ease, border-color .12s ease, background .12s ease; }
+
+/* Callout: soft shadow and a pulsing "open" dot on the label. */
+.callout { box-shadow: var(--shadow); }
+.callout-label::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--callout-accent);
+  animation: callout-pulse 2.4s ease-out infinite;
+}
+@keyframes callout-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--callout-accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout-label::before { animation: none; }
+  .profile-photo, header .links a { transition: none; }
+}

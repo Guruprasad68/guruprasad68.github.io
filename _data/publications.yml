@@ -41,6 +41,12 @@ conference:
 
 workshop:
   - year: 2026
+    title: "Clinicas: Agentic Diagnosis and Mitigation of Technology-Facilitated Abuse"
+    note: "Co-first author"
+    authors: "Shirley Zhang\\*, **Guruprasad V. Ramesh**\\*, Julia Nonnenkamp, Rahul Chatterjee, and Kassem Fawaz"
+    venue: "HAIC Workshop at NeurIPS, 2026"
+
+  - year: 2026
     title: "Analyzing gem5 Commit-Code Inconsistency with LLMs"
     authors: "Elise Song, Aaryan Patel, **Guruprasad V. Ramesh**, Jack West, Lance Hartung, Ethan Cecchetti, Kassem Fawaz, Joshua San Miguel, and Matthew D. Sinclair"
     venue: "gem5 Workshop at International Symposium on Computer Architecture (ISCA), 2026"
