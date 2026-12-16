@@ -1,50 +1,46 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en-US' }}">
+<html lang="{{ site.lang | default: 'en-US' | escape }}">
   <head>
     <meta charset="UTF-8">
+    <!-- Security policy. GitHub Pages cannot send headers, so it is set here and
+         must stay first, before any script or link. Everything is same-origin:
+         no inline scripts, no inline styles, no third-party hosts. If you ever
+         add an external script, font, image or embed, it must be allowed here. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% seo %}
     <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" crossorigin>
+    <!-- Blocking on purpose: applies the stored theme before first paint. -->
+    <script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <script>
-      // Apply stored theme before paint to avoid flash.
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.setAttribute('data-theme', t);
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body>
     <div class="wrapper">
       <header>
         {% if site.profile.photo %}
-          <img class="profile-photo" src="{{ site.profile.photo | relative_url }}" alt="{{ site.title }}" draggable="false" oncontextmenu="return false;">
+          <img class="profile-photo" src="{{ site.profile.photo | relative_url | escape }}" alt="{{ site.title | escape }}" draggable="false">
         {% endif %}
 
-        <h1>{{ site.title }}</h1>
-        {% if site.profile.role %}<p class="role">{{ site.profile.role }}</p>{% endif %}
-        {% if site.profile.affiliation %}<p class="affiliation">{{ site.profile.affiliation }}</p>{% endif %}
+        <h1>{{ site.title | escape }}</h1>
+        {% if site.profile.role %}<p class="role">{{ site.profile.role | escape }}</p>{% endif %}
+        {% if site.profile.affiliation %}<p class="affiliation">{{ site.profile.affiliation | escape }}</p>{% endif %}
 
         {% if site.links %}
           <ul class="links">
             {% for link in site.links %}
-              <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} rel="me"{% endunless %}>{{ link.name }}</a></li>
+              <li><a href="{{ link.url | escape }}"{% unless link.url contains 'mailto:' %} rel="me"{% endunless %}>{{ link.name | escape }}</a></li>
             {% endfor %}
           </ul>
         {% endif %}
 
         {% if site.profile.cv %}
-          <p class="cv-link"><a href="{{ site.profile.cv | relative_url }}">Download CV (PDF)</a></p>
-          {% if site.profile.cv_updated %}<p class="cv-updated">Last updated CV in {{ site.profile.cv_updated }}</p>{% endif %}
+          <p class="cv-link"><a href="{{ site.profile.cv | relative_url | escape }}">Download CV (PDF)</a></p>
+          {% if site.profile.cv_updated %}<p class="cv-updated">Last updated CV in {{ site.profile.cv_updated | escape }}</p>{% endif %}
         {% endif %}
       </header>
 
@@ -80,11 +76,12 @@
       <footer>
         <p class="vibe">{{ site.footer_note }}</p>
         <p class="credit">Inspired by former labmate <a href="https://ashishhoodaiitd.github.io/">Ashish's website</a>.</p>
-        <p class="copyright">&copy; {{ site.time | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
+        <p class="copyright">&copy; {{ site.time | date: '%Y' }} {{ site.title | escape }}. All rights reserved.</p>
       </footer>
     </div>
 
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/protect.js' | relative_url }}"></script>
   </body>
 </html>

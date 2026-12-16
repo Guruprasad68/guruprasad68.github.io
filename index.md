@@ -4,7 +4,7 @@ layout: default
 
 <div class="callout" markdown="1">
 <span class="callout-label">Open to opportunities</span>
-I am looking for **research internships starting March 2027**. If you are working on related problems and see a fit, please [reach out by email](mailto:viswanathanr@wisc.edu).
+I am looking for **research internships starting May 2027**. If you are working on related problems and see a fit, please [reach out by email](mailto:viswanathanr@wisc.edu).
 </div>
 
 ## About

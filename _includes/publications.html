@@ -3,12 +3,12 @@
   <ol class="pub-list">
     {% for p in site.data.publications.conference %}
       <li class="pub-item">
-        <p class="pub-title">{{ p.title }}{% if p.note %} <span class="pub-note">({{ p.note }})</span>{% endif %}</p>
+        <p class="pub-title">{{ p.title | escape }}{% if p.note %} <span class="pub-note">({{ p.note | escape }})</span>{% endif %}</p>
         <p class="pub-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        <p class="pub-venue">{{ p.venue }}</p>
+        <p class="pub-venue">{{ p.venue | escape }}</p>
         {% if p.links %}
           <p class="pub-links">
-            {% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+            {% for l in p.links %}<a href="{{ l.url | escape }}">{{ l.name | escape }}</a>{% endfor %}
           </p>
         {% endif %}
       </li>
@@ -21,12 +21,12 @@
   <ol class="pub-list">
     {% for p in site.data.publications.workshop %}
       <li class="pub-item">
-        <p class="pub-title">{{ p.title }}{% if p.note %} <span class="pub-note">({{ p.note }})</span>{% endif %}</p>
+        <p class="pub-title">{{ p.title | escape }}{% if p.note %} <span class="pub-note">({{ p.note | escape }})</span>{% endif %}</p>
         <p class="pub-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        <p class="pub-venue">{{ p.venue }}</p>
+        <p class="pub-venue">{{ p.venue | escape }}</p>
         {% if p.links %}
           <p class="pub-links">
-            {% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+            {% for l in p.links %}<a href="{{ l.url | escape }}">{{ l.name | escape }}</a>{% endfor %}
           </p>
         {% endif %}
       </li>
@@ -39,12 +39,12 @@
   <ol class="pub-list">
     {% for p in site.data.publications.preprint %}
       <li class="pub-item">
-        <p class="pub-title">{{ p.title }}{% if p.note %} <span class="pub-note">({{ p.note }})</span>{% endif %}</p>
+        <p class="pub-title">{{ p.title | escape }}{% if p.note %} <span class="pub-note">({{ p.note | escape }})</span>{% endif %}</p>
         <p class="pub-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        <p class="pub-venue">{{ p.venue }}</p>
+        <p class="pub-venue">{{ p.venue | escape }}</p>
         {% if p.links %}
           <p class="pub-links">
-            {% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+            {% for l in p.links %}<a href="{{ l.url | escape }}">{{ l.name | escape }}</a>{% endfor %}
           </p>
         {% endif %}
       </li>
